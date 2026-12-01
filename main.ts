@@ -14,12 +14,18 @@
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+// This entry is "Nine Seconds Before the Deadline": a 13-second vertical video
+// of a contest's final seconds — entries sliding in, the leaderboard locking —
+// posted natively on X from @hazelwrenghxg. POST.json names that post, and
+// handing it to /output is all this program needs to do.
+
 const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
 try {
   copyFileSync(join(BOT_DIR, 'POST.json'), join(OUTPUT_DIR, 'POST.json'));
+  console.log(`handed POST.json to ${join(OUTPUT_DIR, 'POST.json')}`);
 } catch (err) {
   console.error(`POST.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
   process.exit(1);
